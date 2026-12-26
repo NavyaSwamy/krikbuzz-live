@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { Radio, Trophy, User as UserIcon, LogOut, Shield } from "lucide-react";
+import { Radio, Trophy, User as UserIcon, LogOut, Shield, Landmark } from "lucide-react";
 
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -16,6 +16,9 @@ export function Navbar() {
         <nav className="hidden items-center gap-6 text-sm font-medium text-muted md:flex">
           <Link to="/" className="transition hover:text-goldbright">Home</Link>
           <Link to="/matches" className="transition hover:text-goldbright">Matches</Link>
+          <Link to="/cricket" className="flex items-center gap-1 transition hover:text-goldbright">
+            <Landmark size={15} className="text-gold" /> Cricket
+          </Link>
           <Link to="/leaderboard" className="flex items-center gap-1 transition hover:text-goldbright">
             <Trophy size={15} className="text-gold" /> Leaderboard
           </Link>

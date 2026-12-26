@@ -9,6 +9,7 @@ import { ScrollProgress } from "./components/ScrollProgress";
 import { PageLoader } from "./components/PageLoader";
 import Home from "./pages/Home";
 import Matches from "./pages/Matches";
+import CricketHistory from "./pages/CricketHistory";
 import MatchDetail from "./pages/MatchDetail";
 import Leaderboard from "./pages/Leaderboard";
 import Predictions from "./pages/Predictions";
@@ -30,6 +31,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/matches" element={<Matches />} />
+          <Route path="/cricket" element={<CricketHistory />} />
           <Route path="/matches/:slug" element={<MatchDetail />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/predictions" element={<Predictions />} />

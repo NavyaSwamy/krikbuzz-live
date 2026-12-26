@@ -17,12 +17,14 @@ const timers = new Map<string, NodeJS.Timeout>();
 export const DEMO_MATCH_ID = "demo";
 const DEMO_SPEED_MS = 2000;
 
-/** Wipe deliveries/innings/predictions and return the demo match to SCHEDULED for a fresh game. */
+/** Wipe deliveries/innings and return the demo match to SCHEDULED for a fresh game.
+ *  Settled predictions are kept so the leaderboard persists across resets;
+ *  fresh demo predictions are placed on over 0 so it repopulates each cycle. */
 async function resetDemoMatch(matchId: string) {
   await prisma.$transaction([
     prisma.ball.deleteMany({ where: { matchId } }),
     prisma.innings.deleteMany({ where: { matchId } }),
-    prisma.prediction.deleteMany({ where: { matchId } }), // cascades PredictionResult
+    prisma.prediction.deleteMany({ where: { matchId, settled: false } }), // unsettled only; settled rows keep leaderboard history
     prisma.aiCommentary.deleteMany({ where: { matchId } }),
     prisma.simulatorState.deleteMany({ where: { matchId } }),
   ]);
@@ -30,6 +32,31 @@ async function resetDemoMatch(matchId: string) {
     where: { id: matchId },
     data: { status: "SCHEDULED", currentInnings: 1, target: null, resultText: null, battingFirst: null },
   });
+
+  // Auto-place demo predictions on the new game's first open over.
+  try {
+    const fans = await prisma.user.findMany({ where: { role: "FAN" }, select: { id: true }, take: 4 });
+    const buckets = [0, 1, 2, 1];
+    for (let i = 0; i < fans.length; i += 1) {
+      const exists = await prisma.prediction.findFirst({
+        where: { userId: fans[i].id, matchId, innings: 1, overNumber: 0 },
+      });
+      if (exists) continue;
+      await prisma.prediction.create({
+        data: {
+          userId: fans[i].id,
+          matchId,
+          innings: 1,
+          overNumber: 0,
+          predictedRuns: buckets[i % buckets.length],
+          predictedBucket: buckets[i % buckets.length],
+        },
+      });
+    }
+  } catch {
+    // Non-fatal: predictions are a demo convenience, never block the reset.
+  }
+
   broadcast(matchId, "state", { status: "SCHEDULED", reset: true });
 }
 

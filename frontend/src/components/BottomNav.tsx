@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
-import { Home, Radio, Trophy, User } from "lucide-react";
+import { Home, Radio, Trophy, User, Landmark } from "lucide-react";
 
 const ITEMS = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/matches", label: "Matches", icon: Radio },
+  { to: "/cricket", label: "Cricket", icon: Landmark },
   { to: "/leaderboard", label: "Ranks", icon: Trophy },
   { to: "/profile", label: "Profile", icon: User },
 ];
