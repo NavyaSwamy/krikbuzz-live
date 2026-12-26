@@ -19,4 +19,4 @@ COPY src ./src
 COPY prisma ./prisma
 EXPOSE 4000
 # Run migrations then start. Adjust if your host runs migrations separately.
-CMD ["sh", "-c", "npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/index.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/src/index.js"]
