@@ -9,6 +9,18 @@ AI-powered cricket platform for the India AI Open Round 2 Full Stack Developer C
 - **AI**: Google Gemini (commentary, Ask-the-Match, chat moderation) with deterministic fallbacks
 - **Tests**: Vitest + Supertest + WebSocket integration tests
 
+## Screenshots
+
+![Krikbuzz Live](docs/screenshots/screenshot-1.jpg)
+
+![Krikbuzz Live](docs/screenshots/screenshot-2.jpg)
+
+![Krikbuzz Live](docs/screenshots/screenshot-3.jpg)
+
+![Krikbuzz Live](docs/screenshots/screenshot-4.jpg)
+
+![Krikbuzz Live](docs/screenshots/screenshot-5.jpg)
+
 ## Architecture
 
 ```
