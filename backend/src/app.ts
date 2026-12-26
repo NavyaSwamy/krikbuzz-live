@@ -24,7 +24,7 @@ export function createApp() {
   });
 
   app.get("/api/health", (_req, res) => {
-    res.json({ status: "ok", ok: true, service: "krikbuzz-live", time: new Date().toISOString() });
+    res.json({ status: "ok" });
   });
 
   app.use("/api/auth", authRoutes);
