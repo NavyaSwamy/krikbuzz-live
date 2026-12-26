@@ -39,10 +39,14 @@ export class MatchSocket {
   connect() {
     this.closed = false;
     const token = getToken();
-    const proto = location.protocol === "https:" ? "wss" : "ws";
     const params = new URLSearchParams({ matchId: this.matchId, since: String(this.lastSequence) });
     if (token) params.set("token", token);
-    const url = `${proto}://${location.host}/ws?${params.toString()}`;
+    // Production: set VITE_WS_URL=wss://api.example.com/ws.
+    // Local dev: unset → same-origin /ws via Vite proxy.
+    const wsBase = import.meta.env.VITE_WS_URL;
+    const url = wsBase
+      ? `${wsBase}?${params.toString()}`
+      : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?${params.toString()}`;
 
     this.ws = new WebSocket(url);
     this.ws.onopen = () => {
