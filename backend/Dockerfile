@@ -15,6 +15,7 @@ RUN npm ci --omit=dev
 COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=build /app/node_modules/@prisma ./node_modules/@prisma
 COPY --from=build /app/dist ./dist
+COPY src ./src
 COPY prisma ./prisma
 EXPOSE 4000
 # Run migrations then start. Adjust if your host runs migrations separately.
