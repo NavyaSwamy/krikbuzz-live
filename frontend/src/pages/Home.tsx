@@ -7,6 +7,7 @@ import type { LeaderboardRow, MatchMeta, MatchSnapshot } from "../lib/types";
 import { MatchCard } from "../components/MatchCard";
 import { LeaderboardTable } from "../components/LeaderboardTable";
 import { SectionTitle, Spinner, ErrorBox } from "../components/ui";
+import { CricketSections } from "../components/cricket";
 
 interface MatchWithSummary extends MatchMeta {
   summary?: MatchSnapshot["summary"];
@@ -243,6 +244,9 @@ export default function Home() {
           </section>
         </div>
       </div>
+
+      {/* New cricket-experience sections — appended after all existing content */}
+      <CricketSections />
     </div>
   );
 }
